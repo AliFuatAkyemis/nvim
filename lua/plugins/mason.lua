@@ -256,6 +256,16 @@ return {
             },
           },
         },
+        -- Kök tespiti: en yakın root_marker (örn. backend/requirements.txt)
+        -- yanlış workspace seçiyordu -> "backend.app.config" çözülemiyordu.
+        -- Önce gerçek proje kökü (.git / pyrightconfig / pyproject), sonra fallback.
+        root_dir = function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, { ".git", "pyrightconfig.json", "pyproject.toml" })
+            or vim.fs.root(bufnr, { "requirements.txt", "setup.py", "setup.cfg", "Pipfile" })
+          if root then
+            on_dir(root)
+          end
+        end,
         -- Proje kökündeki .venv'i otomatik bul
         before_init = function(_, config)
           local venv_names = { ".venv", "venv", ".virtualenvs" }
