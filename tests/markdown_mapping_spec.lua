@@ -7,6 +7,9 @@
 local this = debug.getinfo(1, "S").source:sub(2)
 local root = vim.fn.fnamemodify(this, ":p:h:h")
 vim.opt.runtimepath:prepend(root)
+-- ftplugin <leader> mapping'leri tanim aninda genisler; space leader'i
+-- ftplugin yuklenmeden once ayarla (testler -u NONE ile kosuyor).
+vim.g.mapleader = " "
 vim.cmd("filetype plugin on")
 
 -- ftplugin'in kuruldugu gecici markdown buffer
@@ -39,6 +42,9 @@ local cr = callback("i", "<CR>")
 
 check(o ~= nil, "o mapping kurulu")
 check(callback("n", "O") == nil, "O varsayilan kalir")
+-- Insert'ta space ile baslayan hicbir mapping olmamali; aksi halde her bosluk
+-- timeoutlen kadar bekler (bkz. ftplugin/markdown.lua vurgu notu).
+check(vim.fn.mapcheck(" ", "i") == "", "insert: space bekleyen mapping oneki degil")
 
 -- o: liste maddesinde sonraki madde acilir ve imlec satir sonuna (boslugun
 -- sagina) gelir; aksi halde "6. |" kalip Enter bosluğu goremedigi icin

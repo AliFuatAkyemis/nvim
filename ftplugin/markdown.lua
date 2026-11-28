@@ -24,8 +24,10 @@ map("i", "<C-s>", function() M.toggle("strike", "i") end, "Üstü çizili")
 
 -- Vurgu <leader>lh: <C-l> global kelime-atlama alias'ına bırakıldı (bkz.
 -- lua/config/keymaps.lua), bu yüzden buffer-local olarak tanımlanmaz.
+-- Insert sürümü bilinçli olarak yok: leader <Space> olduğu için her boşluk
+-- "bekleyen mapping öneki" olur ve timeoutlen (1 sn) kadar gecikirdi
+-- (aynı nedenle d8171e9 insert wikilink mapping'ini kaldırdı).
 map({ "n", "v" }, "<leader>lh", function() M.toggle("highlight") end, "Vurgu")
-map("i", "<leader>lh", function() M.toggle("highlight", "i") end, "Vurgu")
 
 -- ----------------------------------------------------------------- link
 map({ "n", "v", "i" }, "<C-k>", function() M.insert_link() end, "Link ekle")
