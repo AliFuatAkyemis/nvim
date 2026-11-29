@@ -303,6 +303,7 @@ nvim --headless -u NONE -l tests/keymap_word_nav_spec.lua
 nvim --headless -u NONE -l tests/markdown_list_spec.lua
 nvim --headless -u NONE -l tests/markdown_mapping_spec.lua
 nvim --headless -u NONE -l tests/obsidian_checkbox_spec.lua
+nvim --headless -u NONE -l tests/obsidian_cwd_spec.lua
 nvim --headless -u NONE -l tests/templates_spec.lua
 nvim --headless -u NONE -l tests/comments_spec.lua
 nvim --headless -u NONE -l tests/terminal_toggle_spec.lua
@@ -323,6 +324,7 @@ into CI as-is.
 | `markdown_list_spec` | List parsing, continuation, renumbering |
 | `markdown_mapping_spec` | `ftplugin/markdown.lua` bindings |
 | `obsidian_checkbox_spec` | Normal-mode `<Enter>` never creates checkboxes |
+| `obsidian_cwd_spec` | Opening nvim in a vault root registers it without a configured path; no duplicates for known vaults |
 | `templates_spec` | `BufNewFile` + `seed_file` templates (Java/C/C++/headers/C#/Go/Kotlin/Rust/PHP), package/namespace detection, existing files untouched |
 | `comments_spec` | `gc` normal/line/block toggles, formatter-style blocks, `//` round-trip |
 | `lsp_import_spec` | `<M-CR>` diagnostic targeting, import filter, smart candidate pick, `<C-M-CR>` mappings |

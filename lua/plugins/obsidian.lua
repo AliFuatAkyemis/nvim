@@ -1,26 +1,37 @@
 -- obsidian.nvim (community fork, obsidian-nvim/obsidian.nvim)
 -- Vault entegrasyonu: wikilink tamamlama, link takibi, backlinks, tag'ler.
 -- Görseller (conceal vb.) render-markdown üstlenir → ui.enable = false.
+local workspaces = {
+  { path = vim.fn.expand("~/Nextcloud/vaults/aws-saa-vault") },
+  { path = vim.fn.expand("~/Nextcloud/vaults/lectures-vault") },
+  { path = vim.fn.expand("~/Nextcloud/projects/GameNoter/GameNoter-Vault") },
+  { path = vim.fn.expand("~/Documents/Karamanlar_Business/pap_dokumanlari/paptakip-vault") },
+  { path = vim.fn.expand("~/Documents/Karamanlar_Business/karamanlar_panel_dokumanlari") },
+}
+
+-- Tüm workspace'ler isimsiz; obsidian.nvim klasör adını kullanır.
+-- Nvim bir vault kökünde açıldıysa o dizini de ekle; bilinen vault ise tekrar yok.
+local cwd = vim.fn.getcwd()
+if vim.fn.isdirectory(cwd .. "/.obsidian") == 1 then
+  local duplicate = false
+  for _, ws in ipairs(workspaces) do
+    if vim.fs.normalize(vim.fn.expand(ws.path)) == cwd then
+      duplicate = true
+      break
+    end
+  end
+  if not duplicate then
+    table.insert(workspaces, { path = cwd })
+  end
+end
+
 return {
   "obsidian-nvim/obsidian.nvim",
   version = "*",
   lazy = true,
   ft = "markdown",
   opts = {
-    workspaces = {
-      { name = "personal", path = vim.fn.expand("~/NextCloud/Vaults/Personal-Vault") },
-      { name = "lectures", path = vim.fn.expand("~/NextCloud/School/Lectures-Vault") },
-      { name = "maneviai", path = vim.fn.expand("~/NextCloud/Vaults/ManeviAI-Vault") },
-      { name = "gamenoter", path = vim.fn.expand("~/NextCloud/Projects/GameNoter/GameNoter-Vault") },
-      {
-        name = "paptakip",
-        path = vim.fn.expand("~/Documents/Karamanlar_Business/pap_dokumanlari/PapTakip-Vault"),
-      },
-      {
-        name = "karamanlar-panel",
-        path = vim.fn.expand("~/Documents/Karamanlar_Business/karamanlar_panel_dokumanlari/KaramanlarPanel-Vault"),
-      },
-    },
+    workspaces = workspaces,
     -- Vault dışındaki dosyalarda yeni not mevcut dosyanın yanına
     new_notes_location = "current_dir",
     -- Modern komut stili (:Obsidian follow_link vb.); eski adlar 4.0'da kalkıyor
