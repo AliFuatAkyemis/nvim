@@ -1,20 +1,7 @@
--- render-markdown.nvim is maintained as a local fork so it can carry a small
--- downstream patch that lazy.nvim would otherwise refuse to update (dirty
--- working tree):
---
---   lua/render-markdown/render/markdown/quote.lua
---     Inline math on a callout title line (...) is rendered inside the title
---     overlay instead of being swallowed by it (upstream issue #305).
---   lua/render-markdown/handler/latex.lua
---     Exposes the latex conversion cache via get_converted() for reuse.
---
--- Update the fork with:
---   git -C ~/dev/render-markdown.nvim pull --rebase
--- (Fast-forwards upstream main and keeps the patch on top. If the patched
--- code changed upstream a conflict appears that needs a manual merge.)
+-- Installed from upstream by lazy.nvim under the standard data directory
+-- (~/.local/share/nvim/lazy), with no checkout in the home directory.
 return {
-  dir = vim.fn.expand("~/dev/render-markdown.nvim"),
-  name = "render-markdown.nvim",
+  "MeanderingProgrammer/render-markdown.nvim",
   dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
   ft = { "markdown", "opencode_output" },
   opts = {

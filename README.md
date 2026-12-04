@@ -401,10 +401,6 @@ points at personal paths; replace them with your own.
 
 - **JDK path is hardcoded** in `ftplugin/java.lua`
   (`/usr/lib/jvm/java-21-openjdk`). Change it for your machine.
-- **`render-markdown.nvim` loads from a local fork** at
-  `~/dev/render-markdown.nvim` because it carries a downstream patch. Without
-  that checkout the plugin will not load — point the `dir` at your own copy or
-  swap it for the upstream repo.
 - **`lazy-lock.json` is gitignored**, so plugin versions are not pinned across
   machines.
 - **`lib/lombok.jar` is committed** to give jdtls a Lombok agent even when a
