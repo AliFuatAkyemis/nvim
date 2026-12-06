@@ -150,13 +150,12 @@ local leader_lh = vim.api.nvim_replace_termcodes("<leader>lh", true, false, true
 check(buf_km("n", "<C-l>") == nil, "markdown: <C-l> artik buffer-local degil")
 check(buf_km("i", "<C-l>") == nil, "markdown insert: <C-l> buffer-local degil")
 check(buf_km("n", leader_lh) ~= nil, "markdown: <leader>lh Vurgu kurulu")
-check(buf_km("i", leader_lh) ~= nil, "markdown insert: <leader>lh Vurgu kurulu")
+check(buf_km("i", leader_lh) == nil, "markdown insert: <leader>lh kurulu degil")
 -- Vurgu davranisi hala calisiyor mu?
 do
   vim.api.nvim_buf_set_lines(0, 0, -1, false, { "" })
   vim.api.nvim_win_set_cursor(0, { 1, 0 })
-  vim.cmd("startinsert")
-  buf_km("i", leader_lh).callback()
+  buf_km("n", leader_lh).callback()
   local line = vim.api.nvim_buf_get_lines(0, 0, -1, false)[1]
   check(line:find("==") ~= nil, "markdown: <leader>lh vurgu isaretini acar")
 end
